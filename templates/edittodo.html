@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="mt-4">
+            {% include 'includes/messages.html' %}
+        </div>
+        <div class="col-sm-3"></div>
+        <div class="col-sm-6">
+            <form action="" method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="d-flex justify-content-end">
+                    <a href="{% url 'core:dashboard' %}" class="btn btn-secondary me-2">Cancel</a>
+                    <button type="submit" class="btn btn-info">Save Todo</button>
+                </div>
+            </form>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+</div>
+{% endblock %}

@@ -15,7 +15,7 @@ class TodoForm(ModelForm):
         }
 
 
-class TodoFormUpdate(ModelForm):
+class TodoUpdateForm(ModelForm):
     class Meta:
         model = Todo
         fields = [
