@@ -83,4 +83,21 @@ def edit_todo(request, pk):
         else:
             messages.error(request, "Form did not validate. Please try again.")
             return redirect('core:dashboard')
-    
+
+
+@login_required(login_url='/')
+def delete_todo(request, pk):
+    if request.method == 'POST':
+        delete_todo = get_object_or_404(Todo, pk=pk)
+
+        try:
+            delete_todo.delete()
+
+            messages.success(request, "Todo has been deleted")
+            return redirect('core:dashboard')
+        except Exception:
+            messages.error(request, "Error upon deleting todo. Please try again.")
+            return redirect('core:dashboard')
+        
+
+        

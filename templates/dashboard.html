@@ -46,7 +46,7 @@
                                     </a>
                                 </div>
                                 
-                                <a href="#" class="btn btn-sm btn-outline-danger border-0" title="Delete">
+                                <a class="btn btn-sm btn-outline-danger border-0" id="delTodo" data-url="{{ todo.pk }}" title="Delete">
                                     <i data-feather="trash-2" width="18"></i>
                                 </a>
                             </div>
@@ -69,4 +69,33 @@
         </div>
     </div>
 </div>
+<!-- Modal -->
+<div class="modal fade" id="deleteModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="deleteModalLabel">Delete Modal?</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete this todo?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+        <button type="button" class="btn btn-danger">Yes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#delTodo').on( "click", function() {
+            event.preventDefault();
+            var curElm = $(this);
+            $('#deleteModal form').attr('action', curElm    .data("url"));
+            $('#deleteModal').modal('show');
+        });
+    })
+</script>
 {% endblock %}
