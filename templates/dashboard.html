@@ -9,6 +9,10 @@
         </div>
         <div class="col-sm-9">
             <div class="row">
+                <form class="mb-5" action="" method="GET">
+                    <input type="text" class="form-control" id="search" name="search" />
+                    <button type="submit" class="btn btn-info">Search</button>
+                </form>
                 {% for todo in todos %}
                     <div class="card h-100 shadow-sm border-0 border-start border-info border-4 mb-4 me-2" style="width: 20rem; transition: transform 0.2s;">
                         <div class="card-body d-flex flex-column">
@@ -26,7 +30,7 @@
                                     {% endif %}
                                 </div>
                                 <p class="text-muted small mb-0">
-                                    <i data-feather="calendar" width="12"></i> {{ todo.date_created|date:"M d, Y" }}
+                                    <i data-feather="calendar" width="12"></i> {{ todo.date_created|date:"M d, Y H:m:s" }}
                                 </p>
                             </div>
 
@@ -55,6 +59,40 @@
                 {% empty %}
                     <p class="display-6">No todos found.</p>
                 {% endfor %}
+
+                <nav aria-label="...">
+                    <ul class="pagination">
+                        {% if todos.has_previous %}
+                            <li class="page-item"><a href="?search={{search}}&page=1" class="page-link">First</a></li>
+                            <li class="page-item"><a href="?search={{search}}&page={{ todos.previous_page_number }}" class="page-link">Previous</a></li>
+                        {% else %}
+                            <li class="page-item disabled"><a href="#" class="page-link">First</a></li>
+                            <li class="page-item disabled"><a href="#" class="page-link">Previous</a></li>
+                        {% endif %}
+                        
+                        {% for num in todos.paginator.page_range %}
+                            {% if num == 1 or num == todos.paginator.num_pages or num >= todos.number|add:-2 and num <= todos.number|add:2 %}
+                                {% if todos.number == num %}
+                                    <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                                {% else %}
+                                    <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                                {% endif %}
+                            {% elif num == 2 and todos.number > 4 %}
+                                <span><li class="page-item"><a class="page-link" href="#">...</a></li></span>
+                            {% elif num == todos.paginator.num_pages|add:-1 and todos.number < todos.paginator.num_pages|add:-3 %}
+                                <span><li class="page-item"><a class="page-link" href="#">...</a></li></span>
+                            {% endif %}
+                        {% endfor %}
+                        
+                        {% if todos.has_next %}
+                            <li class="page-item"><a href="?search={{search}}&page={{ todos.next_page_number }}" class="page-link">Next</a></li>
+                            <li class="page-item"><a href="?search={{search}}&page={{ todos.paginator.num_pages }}" class="page-link">Last</a></li>
+                        {% else %}
+                            <li class="page-item disabled"><a href="#" class="page-link">Next</a></li>
+                            <li class="page-item disabled"><a href="#" class="page-link">Last</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
             </div>
         </div>
         <div class="col-sm-3">

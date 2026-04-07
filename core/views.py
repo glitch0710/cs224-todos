@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.core.paginator import Paginator
 
 from .forms import TodoForm, TodoUpdateForm
 from .models import Todo
@@ -14,12 +15,21 @@ def dashboard(request):
         username = request.user.username
 
         # get todos for logged in user and where status is 0 or False for pending or incomplete
-        todos = Todo.objects.filter(user=request.user, status=False)
+        todos = Todo.objects.filter(user=request.user, status=False, is_deleted=False).order_by('-date_created')
+
+        if request.GET.get("search"):
+            todos = Todo.objects.filter(user=request.user, status=False, is_deleted=False, todo__icontains=request.GET.get("search")).order_by('-date_created')
+
+        paginator = Paginator(todos, 6)
+        page_number = request.GET.get("page")
+        page_obj = paginator.get_page(page_number)
 
         context = {
             'username': username,
-            'todos': todos,
+            'todos': page_obj,
             'form': todo_form,
+            'count': paginator.count,
+            'search': request.GET.get("search")
         }
 
         return render(request, 'dashboard.html', context)
